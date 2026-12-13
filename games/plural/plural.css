@@ -20,7 +20,7 @@
 }
 .plural-line .art { font-family: var(--f-display); font-weight: 900; font-size: 0.62em; }
 .plural-slot {
-  display: inline-grid; place-items: center; min-width: 3.2em;
+  display: inline-block; min-width: 3.2em; text-align: center;
   font-family: var(--f-display); font-weight: 900; font-variation-settings: "wdth" 105; letter-spacing: -0.025em;
   border-bottom: 4px dashed var(--line); color: var(--ink-3); line-height: 1.15;
 }
