@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Der · Die · Das — Deutschspielen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../assets/base.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-shapes" aria-hidden="true"><span class="s-circle"></span><span class="s-square"></span><span class="s-tri"></span></div>
+
+  <header class="topbar">
+    <a class="back" href="../../index.html" title="Voltar à seleção de jogos">
+      <span aria-hidden="true">←</span> <span class="back-label">Jogos</span>
+    </a>
+    <div class="brand"><i class="shape shape-der"></i><i class="shape shape-die"></i><i class="shape shape-das"></i><span>Der · Die · Das</span></div>
+    <div class="top-actions">
+      <button class="icon-btn" id="btn-audio" title="Pronúncia automática" aria-pressed="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4z"/><path class="wave" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/><path class="mute" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M16 9l6 6M22 9l-6 6"/></svg>
+      </button>
+      <button class="btn ghost small" id="btn-rules">Regras</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- START -->
+    <section class="screen" id="screen-start">
+      <div class="start">
+        <p class="eyebrow">Jogo 01 · Artigos</p>
+        <h1 class="start-title">
+          <span class="art-der">der</span><span class="art-die">die</span><span class="art-das">das</span>
+        </h1>
+        <p class="start-lede">Aparece um substantivo com a tradução. Você escolhe o artigo. Acertou, ganha pontos; errou, perde — e aprende a regra.</p>
+
+        <div class="legend">
+          <div><i class="shape shape-der"></i><b class="art-der">der</b><span>masculino</span></div>
+          <div><i class="shape shape-die"></i><b class="art-die">die</b><span>feminino</span></div>
+          <div><i class="shape shape-das"></i><b class="art-das">das</b><span>neutro</span></div>
+        </div>
+
+        <div class="options">
+          <div class="opt-group">
+            <span class="opt-label">Palavras por rodada</span>
+            <div class="chips" data-opt="len">
+              <button data-v="10">10</button><button data-v="20">20</button><button data-v="40">40</button>
+            </div>
+          </div>
+          <div class="opt-group">
+            <span class="opt-label">Modo</span>
+            <div class="chips" data-opt="mode">
+              <button data-v="mix" title="Todas as palavras">Misto</button>
+              <button data-v="rules" title="Só palavras que seguem uma regra">Regras</button>
+              <button data-v="tricky" title="Exceções e palavras sem regra">Pegadinhas</button>
+            </div>
+          </div>
+        </div>
+
+        <button class="btn start-btn" id="btn-start">Começar <kbd>Enter</kbd></button>
+
+        <div class="mastery" id="mastery"></div>
+      </div>
+    </section>
+
+    <!-- PLAY -->
+    <section class="screen" id="screen-play" hidden>
+      <div class="hud">
+        <div class="stat"><span class="lbl">Pontos</span><span class="val" id="score">0</span></div>
+        <div class="stat streak" id="streak-box"><span class="lbl">Sequência</span><span class="val" id="streak">0</span></div>
+        <div class="stat right"><span class="lbl">Palavra</span><span class="val" id="counter">1/20</span></div>
+      </div>
+      <div class="progress" id="progress" aria-hidden="true"></div>
+
+      <div class="stage">
+        <article class="card" id="card">
+          <div class="word-line">
+            <span class="slot" id="slot"><span class="slot-q">?</span></span>
+            <h2 class="word" id="word"></h2>
+          </div>
+          <p class="translation" id="translation"></p>
+          <button class="speak" id="btn-speak" title="Ouvir pronúncia" hidden>
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M16 8.5a5 5 0 0 1 0 7"/></svg>
+            Ouvir
+          </button>
+          <div class="delta" id="delta" aria-live="polite"></div>
+        </article>
+
+        <div class="choices" id="choices">
+          <button class="choice" data-a="der"><i class="shape shape-der"></i><span>der</span><kbd>1</kbd></button>
+          <button class="choice" data-a="die"><i class="shape shape-die"></i><span>die</span><kbd>2</kbd></button>
+          <button class="choice" data-a="das"><i class="shape shape-das"></i><span>das</span><kbd>3</kbd></button>
+        </div>
+
+        <section class="feedback" id="feedback" hidden aria-live="polite"></section>
+      </div>
+
+      <div class="play-foot">
+        <button class="link" id="btn-quit">Encerrar rodada</button>
+      </div>
+    </section>
+
+    <!-- END -->
+    <section class="screen" id="screen-end" hidden></section>
+  </main>
+
+  <dialog class="rules-dialog" id="rules-dialog">
+    <div class="rules-head">
+      <h2>Guia de regras</h2>
+      <button class="icon-btn" id="btn-close-rules" title="Fechar">✕</button>
+    </div>
+    <p class="rules-intro">Nenhuma regra é perfeita, mas estas cobrem a maioria dos substantivos. As de terminação (-ung, -heit, -chen…) são as mais confiáveis.</p>
+    <div class="rules-cols" id="rules-cols"></div>
+  </dialog>
+
+  <div class="fx" id="fx" aria-hidden="true"></div>
+
+  <script src="data.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
