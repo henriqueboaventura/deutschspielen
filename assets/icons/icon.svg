@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+<defs><clipPath id="cc"><circle cx="512.0" cy="430.0" r="250.0"/></clipPath><clipPath id="cs"><polygon points="156.2,568.3 451.7,516.2 503.8,811.7 208.3,863.8"/></clipPath></defs>
+<rect width="1024" height="1024" fill="#f4efe6"/>
+<polygon points="156.2,568.3 451.7,516.2 503.8,811.7 208.3,863.8" fill="#d63a24"/>
+<circle cx="512.0" cy="430.0" r="250.0" fill="#2447c8"/>
+<polygon points="729.7,488.7 863.4,830.7 506.9,780.6" fill="#f2b300"/>
+<polygon points="156.2,568.3 451.7,516.2 503.8,811.7 208.3,863.8" fill="#17161b" clip-path="url(#cc)"/>
+<g clip-path="url(#cs)"><polygon points="729.7,488.7 863.4,830.7 506.9,780.6" fill="#17161b"/></g>
+<g clip-path="url(#cc)"><polygon points="729.7,488.7 863.4,830.7 506.9,780.6" fill="#17161b"/></g>
+</svg>
