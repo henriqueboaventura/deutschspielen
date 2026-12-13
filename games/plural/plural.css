@@ -29,7 +29,7 @@
 .plural-slot .none { color: var(--ink-3); font-size: 0.5em; font-family: var(--f-mono); font-weight: 500; margin-left: 0.3em; }
 
 .type-badge {
-  position: absolute; bottom: 14px; right: 14px;
+  display: inline-block; margin-top: 16px;
   font-family: var(--f-mono); font-size: 0.78rem; font-weight: 700;
   padding: 4px 10px; border-radius: 999px; background: var(--ink); color: var(--paper);
   animation: pop 0.4s cubic-bezier(.2, 1.6, .4, 1);
@@ -60,5 +60,4 @@
 }
 @media (max-width: 560px) {
   .plural-choices .choice { font-size: 1.25rem; padding: 16px 8px; }
-  .type-badge { position: static; display: inline-block; margin-top: 14px; }
 }
