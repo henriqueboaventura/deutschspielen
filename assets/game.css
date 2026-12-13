@@ -277,7 +277,6 @@ main { max-width: 760px; margin: 0 auto; padding: 8px 24px 64px; }
   .stat .val { font-size: 1.6rem; }
   .end-stats .val { font-size: 1.7rem; }
 }
-.fb-head .art { color: #fff; }
 
 /* ---------- toast ---------- */
 .toast {
@@ -289,3 +288,4 @@ main { max-width: 760px; margin: 0 auto; padding: 8px 24px 64px; }
 }
 .toast b { display: block; margin-bottom: 4px; }
 .toast button { position: absolute; top: 8px; right: 10px; border: 0; background: none; font-size: 1rem; }
+.fb-head .art { color: #fff; }

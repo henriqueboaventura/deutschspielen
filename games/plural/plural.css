@@ -1,0 +1,64 @@
+/* Plural — estilos específicos (o resto vem de assets/game.css) */
+
+.plural-title { align-items: center; }
+.plural-title .arrow { color: var(--ink-3); font-weight: 400; font-size: 0.6em; }
+
+.types-legend { margin-bottom: 12px; }
+.types-legend > div { gap: 10px; }
+.types-legend b { font-family: var(--f-mono); }
+.hint { margin: 0 0 30px; color: var(--ink-2); }
+
+/* card */
+.sing-line { display: flex; justify-content: center; align-items: baseline; gap: 0.3em; flex-wrap: wrap; font-size: clamp(2.2rem, 7.5vw, 3.6rem); }
+.sing-art { font-family: var(--f-display); font-weight: 900; font-size: 0.62em; display: inline-flex; align-items: center; gap: 0.25em; }
+.sing-art .shape { font-size: 0.6em; }
+
+.plural-line {
+  display: flex; justify-content: center; align-items: baseline; gap: 0.3em; flex-wrap: wrap;
+  margin-top: 26px; padding-top: 22px; border-top: 2px dashed var(--line);
+  font-size: clamp(2rem, 7vw, 3.2rem);
+}
+.plural-line .art { font-family: var(--f-display); font-weight: 900; font-size: 0.62em; }
+.plural-slot {
+  display: inline-grid; place-items: center; min-width: 3.2em;
+  font-family: var(--f-display); font-weight: 900; font-variation-settings: "wdth" 105; letter-spacing: -0.025em;
+  border-bottom: 4px dashed var(--line); color: var(--ink-3); line-height: 1.15;
+}
+.plural-slot.filled { border-bottom-color: transparent; color: var(--ink); animation: pop 0.4s cubic-bezier(.2, 1.6, .4, 1); }
+.plural-slot mark { background: none; color: var(--die); box-shadow: inset 0 -0.18em 0 rgba(214, 58, 36, 0.25); }
+.plural-slot .none { color: var(--ink-3); font-size: 0.5em; font-family: var(--f-mono); font-weight: 500; margin-left: 0.3em; }
+
+.type-badge {
+  position: absolute; bottom: 14px; right: 14px;
+  font-family: var(--f-mono); font-size: 0.78rem; font-weight: 700;
+  padding: 4px 10px; border-radius: 999px; background: var(--ink); color: var(--paper);
+  animation: pop 0.4s cubic-bezier(.2, 1.6, .4, 1);
+}
+
+/* choices: 2x2 */
+.plural-choices { grid-template-columns: repeat(2, 1fr); }
+.plural-choices .choice {
+  --c: var(--die);
+  flex-direction: row; justify-content: center; gap: 0.35em;
+  padding: 20px 12px; font-size: 1.6rem; font-variation-settings: "wdth" 100;
+}
+.plural-choices .choice .pre { font-size: 0.6em; color: var(--ink-3); font-weight: 700; }
+.plural-choices .choice.is-right .pre { color: rgba(255, 255, 255, 0.75); }
+.plural-choices .choice.is-wrong .pre { color: inherit; }
+
+/* regra no feedback: plural sempre vermelho (die) */
+.rule.pl { --rc: var(--die); }
+.rule .types { display: inline-flex; gap: 6px; }
+.rule .types span { font-family: var(--f-mono); font-size: 0.8rem; padding: 1px 8px; border-radius: 6px; background: var(--ink); color: var(--paper); }
+
+/* guia em duas colunas */
+.rules-dialog .rules-cols.two { grid-template-columns: repeat(2, 1fr); }
+.rules-col h3.small { font-size: 1.2rem; }
+
+@media (max-width: 760px) {
+  .rules-dialog .rules-cols.two { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .plural-choices .choice { font-size: 1.25rem; padding: 16px 8px; }
+  .type-badge { position: static; display: inline-block; margin-top: 14px; }
+}
