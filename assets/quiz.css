@@ -91,6 +91,7 @@
 .bin.picked { background: var(--ink); color: var(--paper); }
 .bin.picked small { color: rgba(255, 255, 255, 0.7); }
 .bin.is-right { background: var(--ok); color: #fff; }
+.bin.is-right small { color: rgba(255, 255, 255, 0.85); }
 .bin.is-wrong { background: var(--paper-2); color: var(--ink-3); border-style: dashed; box-shadow: none; text-decoration: line-through; }
 .bin:disabled { cursor: default; }
 .step2[aria-disabled="true"] { opacity: 0.35; pointer-events: none; }
