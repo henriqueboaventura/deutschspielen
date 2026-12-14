@@ -59,18 +59,36 @@ window.DS = (() => {
   }
 
   // A lista de vozes pode chegar depois do carregamento da página.
-  function voiceReady() {
-    if (!hasTTS) return Promise.resolve(null);
-    if (deVoice || findVoice()) return Promise.resolve(deVoice);
-    return new Promise((resolve) => {
-      const done = () => resolve(findVoice());
-      speechSynthesis.addEventListener("voiceschanged", done, { once: true });
-      setTimeout(done, 1500);
-    });
-  }
   if (hasTTS) {
     findVoice();
     speechSynthesis.addEventListener("voiceschanged", findVoice);
+  }
+
+  // iPhone/iPad: o Safari só deixa falar dentro de um toque. Uma fala muda no
+  // primeiro toque libera a voz para o resto da sessão.
+  const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  let unlocked = false;
+  function unlock() {
+    if (unlocked || !hasTTS) return;
+    unlocked = true;
+    const u = new SpeechSynthesisUtterance(" ");
+    u.volume = 0;
+    speechSynthesis.speak(u);
+  }
+  if (hasTTS) {
+    ["pointerdown", "touchend", "keydown"].forEach((t) =>
+      document.addEventListener(t, unlock, { capture: true, once: true, passive: true })
+    );
+  }
+
+  let silentHintShown = false;
+  function silentHint() {
+    if (!isIOS || silentHintShown) return;
+    silentHintShown = true;
+    let seen = false;
+    try { seen = localStorage.getItem("ds.silentHint") === "1"; localStorage.setItem("ds.silentHint", "1"); } catch {}
+    if (!seen) toast("<b>Sem som?</b> No iPhone, o modo silencioso também desliga a pronúncia.");
   }
 
   let warnedNoVoice = false;
@@ -78,22 +96,34 @@ window.DS = (() => {
     if (warnedNoVoice) return;
     warnedNoVoice = true;
     const isMac = /Mac/i.test(navigator.platform || navigator.userAgent);
-    const how = isMac
+    const how = isIOS
+      ? "No iPhone: Ajustes → Acessibilidade → Conteúdo Falado → Vozes → Alemão. Depois feche e abra o app."
+      : isMac
       ? "No Mac: Ajustes do Sistema → Acessibilidade → Conteúdo Falado → Voz do Sistema → Gerenciar Vozes → Alemão (ex.: Anna). Depois recarregue a página."
       : "Instale uma voz em alemão nas configurações de fala do sistema e recarregue a página. No Chrome, a voz “Google Deutsch” já vem incluída.";
     toast(`<b>Nenhuma voz em alemão encontrada.</b> A pronúncia foi desativada para não ler em inglês. ${how}`);
   }
 
-  async function speak(text) {
+  // Fala na hora, sem esperar nada: um await aqui tira a fala de dentro do
+  // toque e o Safari do iPhone fica mudo.
+  let current = null;
+  function speak(text) {
     if (!hasTTS) return;
-    const voice = await voiceReady();
-    if (!voice) { warnNoVoice(); return; }
-    speechSynthesis.cancel();
+    unlock();
+    const voice = deVoice || findVoice();
+    const known = speechSynthesis.getVoices().length > 0;
+    if (!voice && known) { warnNoVoice(); return; }
+    // Cancelar e falar logo em seguida às vezes engole a fala no Safari:
+    // só cancela se uma palavra ainda estiver tocando.
+    if (current && speechSynthesis.speaking) speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
-    u.voice = voice;
-    u.lang = voice.lang;
+    if (voice) u.voice = voice;
+    u.lang = voice ? voice.lang : "de-DE"; // lista ainda vazia: o sistema escolhe a voz alemã
     u.rate = 0.9;
+    u.onend = u.onerror = () => { if (current === u) current = null; };
+    current = u;
     speechSynthesis.speak(u);
+    silentHint();
   }
 
   /* ---------- efeitos ---------- */
