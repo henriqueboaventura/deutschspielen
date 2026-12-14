@@ -218,7 +218,7 @@
     if (prefs.audio) speak(`${w.a} ${w.s}. die ${w.p}`);
 
     if (ok) {
-      burst(btns.find((b) => game.opts[Number(b.dataset.i)] === w.p), "die");
+      burst(btns.find((b) => game.opts[Number(b.dataset.i)] === w.p), "das");
       renderFeedbackRight(w, delta);
     } else {
       el.card.classList.remove("enter");
@@ -358,7 +358,7 @@
     const mastered = WORDS.filter(isMastered).length;
     $("#mastery").innerHTML = `
       <div class="row"><span>Plurais dominados</span><b>${mastered} / ${WORDS.length}</b></div>
-      <div class="bar"><i style="width:${(mastered / WORDS.length) * 100}%;background:var(--die)"></i></div>
+      <div class="bar"><i style="width:${(mastered / WORDS.length) * 100}%;background:var(--das)"></i></div>
       <div class="row" style="margin-top:8px"><span>Recorde</span><b>${best} pts</b></div>`;
     show("start");
   }

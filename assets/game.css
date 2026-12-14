@@ -159,8 +159,14 @@ main { max-width: 760px; margin: 0 auto; padding: 8px 24px 64px; }
 .choice:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 1px 0 var(--ink); }
 .choice:focus-visible { outline: 3px solid var(--c); outline-offset: 3px; }
 .choice:disabled { cursor: default; }
-.choice.is-right { background: var(--c); color: #fff; transform: translateY(-3px); box-shadow: 0 8px 0 var(--ink); }
-.choice[data-a="das"].is-right { color: var(--ink); }
+/* resposta certa: sempre verde em todos os jogos (as cores dos artigos ficam no card) */
+.choice.is-right { background: var(--ok); color: #fff; transform: translateY(-3px); box-shadow: 0 8px 0 var(--ink); }
+.choice.is-right::after {
+  content: "✓"; position: absolute; top: -10px; left: -10px;
+  display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
+  background: #fff; color: var(--ok); border: 2px solid var(--ink);
+  font-family: var(--f-body); font-size: 0.95rem; font-weight: 800;
+}
 .choice.is-right .shape { background-color: currentColor; border-bottom-color: currentColor; }
 .choice.is-wrong { background: var(--paper-2); color: var(--ink-3); border-style: dashed; box-shadow: none; text-decoration: line-through; transform: translateY(5px); }
 .choice.is-dim { opacity: 0.35; }

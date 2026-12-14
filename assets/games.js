@@ -24,7 +24,7 @@ window.DS_GAMES = [
     path: "games/plural/index.html",
     status: "ready",
     level: "A1–B1",
-    accent: "die",
+    accent: "das",
     bestKey: "ds.plural.best",
   },
   {
@@ -34,7 +34,7 @@ window.DS_GAMES = [
     description: "gehen → ging → ist gegangen. Treine as formas que mais caem.",
     status: "soon",
     level: "A2–B1",
-    accent: "das",
+    accent: "die",
   },
   {
     id: "praepositionen",

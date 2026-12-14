@@ -7,7 +7,7 @@
  *
  * Ao adicionar um jogo, inclua os arquivos dele em PRECACHE e aumente VERSION.
  */
-const VERSION = "v2";
+const VERSION = "v3";
 const CACHE = `deutschspielen-${VERSION}`;
 const FONT_CACHE = "deutschspielen-fonts";
 const FONTS_CSS =

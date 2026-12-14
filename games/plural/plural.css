@@ -1,4 +1,5 @@
-/* Plural — estilos específicos (o resto vem de assets/game.css) */
+/* Plural — estilos específicos (o resto vem de assets/game.css)
+ * Cor do plural: amarelo. O vermelho fica só para o artigo "die". */
 
 .plural-title { align-items: center; }
 .plural-title .arrow { color: var(--ink-3); font-weight: 400; font-size: 0.6em; }
@@ -25,7 +26,7 @@
   border-bottom: 4px dashed var(--line); color: var(--ink-3); line-height: 1.15;
 }
 .plural-slot.filled { border-bottom-color: transparent; color: var(--ink); animation: pop 0.4s cubic-bezier(.2, 1.6, .4, 1); }
-.plural-slot mark { background: none; color: var(--die); box-shadow: inset 0 -0.18em 0 rgba(214, 58, 36, 0.25); }
+.plural-slot mark { background: none; color: inherit; box-shadow: inset 0 -0.24em 0 var(--das); }
 .plural-slot .none { color: var(--ink-3); font-size: 0.5em; font-family: var(--f-mono); font-weight: 500; margin-left: 0.3em; }
 
 .type-badge {
@@ -38,7 +39,7 @@
 /* choices: 2x2 */
 .plural-choices { grid-template-columns: repeat(2, 1fr); }
 .plural-choices .choice {
-  --c: var(--die);
+  --c: var(--das);
   flex-direction: row; justify-content: center; gap: 0.35em;
   padding: 20px 12px; font-size: 1.6rem; font-variation-settings: "wdth" 100;
 }
@@ -46,8 +47,11 @@
 .plural-choices .choice.is-right .pre { color: rgba(255, 255, 255, 0.75); }
 .plural-choices .choice.is-wrong .pre { color: inherit; }
 
-/* regra no feedback: plural sempre vermelho (die) */
-.rule.pl { --rc: var(--die); }
+/* regra no feedback: cor do plural */
+.rule.pl { --rc: var(--das); }
+
+.brand .sq { display: inline-block; width: 12px; height: 12px; background: var(--das); }
+.plural-title .pl { color: var(--das); -webkit-text-stroke: 2px var(--ink); }
 .rule .types { display: inline-flex; gap: 6px; }
 .rule .types span { font-family: var(--f-mono); font-size: 0.8rem; padding: 1px 8px; border-radius: 6px; background: var(--ink); color: var(--paper); }
 
