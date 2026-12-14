@@ -138,7 +138,8 @@ main { max-width: 760px; margin: 0 auto; padding: 8px 24px 64px; }
 @keyframes float-up { 0% { opacity: 0; transform: translateY(10px); } 15% { opacity: 1; } 100% { opacity: 0; transform: translateY(-30px); } }
 
 /* ---------- choices ---------- */
-.choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 26px; }
+.choice, .tile, .bin { overflow-wrap: anywhere; }
+.choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 26px; }
 .choice {
   --c: var(--der);
   position: relative;
@@ -222,7 +223,7 @@ main { max-width: 760px; margin: 0 auto; padding: 8px 24px 64px; }
 @keyframes timer { to { transform: scaleX(0); } }
 
 .play-foot { margin-top: 30px; text-align: center; }
-.link { border: 0; background: none; color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px; font-size: 0.9rem; }
+.link { min-height: 44px; padding: 10px 14px; border: 0; background: none; color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px; font-size: 0.9rem; }
 .link:hover { color: var(--ink); }
 
 /* ---------- end ---------- */
@@ -248,7 +249,7 @@ main { max-width: 760px; margin: 0 auto; padding: 8px 24px 64px; }
 
 /* ---------- rules dialog ---------- */
 .rules-dialog {
-  width: min(1000px, calc(100vw - 32px)); max-height: calc(100vh - 48px);
+  width: min(1000px, calc(100vw - 32px)); max-height: calc(100vh - 48px); max-height: calc(100dvh - 32px);
   padding: 0; border: 2px solid var(--ink); border-radius: var(--radius);
   background: var(--paper); color: var(--ink);
   box-shadow: 10px 10px 0 var(--ink);
@@ -273,6 +274,9 @@ main { max-width: 760px; margin: 0 auto; padding: 8px 24px 64px; }
   .rules-cols { grid-template-columns: 1fr; }
 }
 @media (max-width: 560px) {
+  .options { grid-template-columns: minmax(0, 1fr); justify-content: stretch; }
+  .chips { flex-wrap: wrap; justify-content: center; max-width: 100%; border-radius: 24px; }
+  .chips button { padding: 8px 14px; white-space: nowrap; min-height: 40px; }
   .topbar { padding: 14px 16px; }
   .brand span, .back-label { display: none; }
   main { padding: 4px 16px 48px; }

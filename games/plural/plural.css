@@ -37,10 +37,10 @@
 }
 
 /* choices: 2x2 */
-.plural-choices { grid-template-columns: repeat(2, 1fr); }
+.plural-choices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .plural-choices .choice {
   --c: var(--das);
-  flex-direction: row; justify-content: center; gap: 0.35em;
+  flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 0 0.35em;
   padding: 20px 12px; font-size: 1.6rem; font-variation-settings: "wdth" 100;
 }
 .plural-choices .choice .pre { font-size: 0.6em; color: var(--ink-3); font-weight: 700; }
