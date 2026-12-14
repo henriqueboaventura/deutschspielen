@@ -7,7 +7,7 @@
  *
  * Ao adicionar um jogo, inclua os arquivos dele em PRECACHE e aumente VERSION.
  */
-const VERSION = "v3";
+const VERSION = "v4";
 const CACHE = `deutschspielen-${VERSION}`;
 const FONT_CACHE = "deutschspielen-fonts";
 const FONTS_CSS =
@@ -21,6 +21,8 @@ const PRECACHE = [
   "assets/game.css",
   "assets/games.js",
   "assets/kit.js",
+  "assets/quiz.js",
+  "assets/quiz.css",
   "assets/pwa.js",
   "assets/icons/icon.svg",
   "assets/icons/favicon-32.png",
@@ -34,6 +36,18 @@ const PRECACHE = [
   "games/plural/data.js",
   "games/plural/game.js",
   "games/plural/plural.css",
+  "games/faelle/index.html",
+  "games/faelle/game.js",
+  "games/praepositionen/index.html",
+  "games/praepositionen/game.js",
+  "games/konjugation/index.html",
+  "games/konjugation/game.js",
+  "games/perfekt/index.html",
+  "games/perfekt/game.js",
+  "games/satzbau/index.html",
+  "games/satzbau/game.js",
+  "games/uhrzeit/index.html",
+  "games/uhrzeit/game.js",
 ];
 
 self.addEventListener("install", (event) => {

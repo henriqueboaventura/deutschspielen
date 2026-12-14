@@ -10,6 +10,8 @@ assets/base.css       # tokens de design compartilhados (cores der/die/das, font
 assets/games.js       # registro de jogos exibidos no hub
 assets/game.css       # layout comum dos jogos (HUD, card, feedback, fim de rodada)
 assets/kit.js         # window.DS: storage, pronúncia em alemão, efeitos
+assets/quiz.js        # motor de quiz (DS.quiz): telas, pontuação, feedback com regra, fim de rodada
+assets/quiz.css       # formatos: digitar, tabela, dois passos, blocos, relógio, cena
 games/artikel/        # Jogo 01 — Der · Die · Das
   data.js             # regras de gênero (RULES) e vocabulário (WORDS)
   game.js
@@ -17,7 +19,18 @@ games/plural/         # Jogo 02 — Plural
   data.js             # regras de plural, vocabulário e PluralLogic (Umlaut, alternativas)
   game.js
   plural.css
+games/faelle/         # Jogo 03 — Casos (digitar)
+games/praepositionen/ # Jogo 04 — Preposições (cena + frases)
+games/konjugation/    # Jogo 05 — Conjugação (tabela)
+games/perfekt/        # Jogo 06 — Perfekt (dois passos)
+games/satzbau/        # Jogo 07 — Ordem da frase (blocos)
+games/uhrzeit/        # Jogo 08 — Horas (relógio interativo)
 ```
+
+Os jogos 03–08 usam o motor `assets/quiz.js`: cada `game.js` só descreve os itens
+(`pool`), a pergunta, a forma de responder (`options`, `mountInput` ou `inputFor`)
+e a regra mostrada no erro (`explain`). A página é só `<div id="app">` + scripts.
+Veja o comentário no topo do `quiz.js`.
 
 ## App no celular (PWA)
 

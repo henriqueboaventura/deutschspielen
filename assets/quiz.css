@@ -1,0 +1,174 @@
+/* Estilos dos formatos do motor de quiz (assets/quiz.js) */
+
+.quiz-title { align-items: center; }
+.quiz-title .arrow { color: var(--ink-3); font-weight: 400; font-size: 0.55em; }
+.quiz-title .soft { color: transparent; -webkit-text-stroke: 2px var(--ink); }
+.rules-body { padding: 4px 24px 28px; }
+.rules-body h3 { font-family: var(--f-display); font-weight: 800; font-size: 1.2rem; margin: 22px 0 10px; }
+.rules-body p { color: var(--ink-2); margin: 6px 0; }
+.rules-body table { border-collapse: collapse; width: 100%; background: var(--card); border: 1.5px solid var(--line); border-radius: 12px; overflow: hidden; font-size: 0.92rem; }
+.rules-body th, .rules-body td { padding: 7px 10px; text-align: left; border-bottom: 1px solid var(--line); }
+.rules-body th { font-family: var(--f-mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); background: var(--paper); }
+.rules-body .hl { background: #fff1c2; font-weight: 700; }
+.rules-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+@media (max-width: 760px) { .rules-grid { grid-template-columns: 1fr; } }
+
+/* ---------- card de pergunta ---------- */
+.quiz-card { padding: 46px 24px 36px; }
+.q-tag { font-family: var(--f-mono); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-2); margin-bottom: 14px; }
+.q-sentence {
+  margin: 0; font-family: var(--f-display); font-weight: 800; font-variation-settings: "wdth" 100;
+  font-size: clamp(1.5rem, 5vw, 2.3rem); line-height: 1.3; letter-spacing: -0.01em;
+}
+.q-big { font-family: var(--f-display); font-weight: 900; font-variation-settings: "wdth" 108; font-size: clamp(2.2rem, 8vw, 3.8rem); line-height: 1.05; letter-spacing: -0.025em; margin: 0; }
+.q-pt { margin: 12px 0 0; color: var(--ink-2); font-style: italic; font-size: 1.05rem; }
+.q-pt::before { content: "🇧🇷 "; font-style: normal; font-size: 0.9em; }
+.blank {
+  display: inline-block; min-width: 2.8em; padding: 0 0.1em; text-align: center;
+  border-bottom: 4px dashed var(--line); color: var(--ink-3); line-height: 1.15;
+}
+.ans { box-shadow: inset 0 -0.24em 0 var(--das); padding: 0 0.05em; }
+.ans.bad { box-shadow: inset 0 -0.24em 0 rgba(180, 35, 90, 0.35); }
+.hint-chip {
+  display: inline-block; vertical-align: middle; margin: 0 0.15em;
+  font-family: var(--f-mono); font-weight: 700; font-size: 0.5em; letter-spacing: 0;
+  padding: 3px 9px; border-radius: 999px; background: var(--ink); color: var(--paper);
+}
+.case-tag { display: inline-block; margin-top: 14px; font-family: var(--f-mono); font-size: 0.78rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: var(--ink); color: var(--paper); }
+
+/* ---------- múltipla escolha ---------- */
+.quiz-choices { display: grid; gap: 14px; margin-top: 26px; }
+.quiz-choices.cols-1 { grid-template-columns: 1fr; }
+.quiz-choices.cols-2 { grid-template-columns: repeat(2, 1fr); }
+.quiz-choices.cols-3 { grid-template-columns: repeat(3, 1fr); }
+.quiz-choices .choice { flex-direction: row; justify-content: center; padding: 18px 12px; font-size: 1.3rem; font-variation-settings: "wdth" 100; line-height: 1.2; }
+.quiz-choices .choice .lbl { text-align: center; }
+
+/* ---------- digitar ---------- */
+.type-box { margin-top: 26px; display: grid; gap: 12px; }
+.type-row { display: flex; gap: 10px; }
+.type-input {
+  flex: 1; min-width: 0;
+  font-family: var(--f-display); font-weight: 800; font-size: 1.6rem;
+  padding: 14px 18px; border: 2px solid var(--ink); border-radius: 16px; background: var(--card); color: var(--ink);
+  box-shadow: 0 5px 0 var(--ink); outline: none;
+}
+.type-input:focus { box-shadow: 0 5px 0 var(--ink), 0 0 0 4px rgba(36, 71, 200, 0.18); }
+.type-input.ok { background: var(--ok); color: #fff; }
+.type-input.bad { background: var(--paper-2); color: var(--ink-3); text-decoration: line-through; border-style: dashed; box-shadow: none; }
+.uml-keys { display: flex; gap: 8px; flex-wrap: wrap; }
+.uml-keys button { font-family: var(--f-display); font-weight: 800; font-size: 1.1rem; width: 46px; height: 42px; border: 2px solid var(--ink); border-radius: 12px; background: var(--card); box-shadow: 0 3px 0 var(--ink); }
+.uml-keys button:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); }
+.uml-keys .spacer { flex: 1; }
+
+/* ---------- tabela de conjugação ---------- */
+.conj-grid { margin-top: 26px; display: grid; grid-template-columns: auto 1fr; gap: 10px 14px; align-items: center; background: var(--card); border: 2px solid var(--ink); border-radius: var(--radius); padding: 18px; box-shadow: 6px 6px 0 var(--ink); }
+.conj-grid label { font-family: var(--f-mono); font-weight: 700; font-size: 0.95rem; color: var(--ink-2); text-align: right; }
+.conj-grid .cell { position: relative; }
+.conj-grid input { width: 100%; font-family: var(--f-display); font-weight: 800; font-size: 1.25rem; padding: 8px 12px; border: 2px solid var(--line); border-radius: 10px; background: var(--paper); color: var(--ink); outline: none; }
+.conj-grid input:focus { border-color: var(--ink); background: var(--card); }
+.conj-grid input.ok { border-color: var(--ok); background: #e3f4ea; color: var(--ok); }
+.conj-grid input.bad { border-color: var(--bad); background: #fbe9f0; color: var(--bad); text-decoration: line-through; }
+.conj-grid .fix { display: block; margin-top: 3px; font-weight: 800; color: var(--ok); font-size: 0.95rem; }
+.conj-grid .fix::before { content: "→ "; color: var(--ink-3); }
+.conj-grid input.given { border-style: dashed; color: var(--ink-3); background: transparent; }
+.conj-actions { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 14px; flex-wrap: wrap; }
+
+/* ---------- dois passos (Perfekt) ---------- */
+.steps { margin-top: 26px; display: grid; gap: 18px; }
+.step-label { font-family: var(--f-mono); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-2); margin-bottom: 8px; display: flex; gap: 8px; align-items: center; }
+.step-label .n { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--ink); color: var(--paper); font-size: 0.7rem; }
+.bins { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.bin {
+  position: relative; padding: 22px 10px; border: 2px solid var(--ink); border-radius: 18px;
+  background: var(--card); box-shadow: 0 5px 0 var(--ink);
+  font-family: var(--f-display); font-weight: 900; font-size: 2rem; line-height: 1;
+  display: grid; gap: 6px; justify-items: center; transition: transform 0.12s, box-shadow 0.12s, background 0.2s, opacity 0.2s;
+}
+.bin small { font-family: var(--f-body); font-weight: 600; font-size: 0.8rem; color: var(--ink-2); }
+.bin kbd { position: absolute; top: 8px; right: 10px; font-size: 0.7rem; }
+.bin:hover:not(:disabled) { transform: translateY(-3px); box-shadow: 0 8px 0 var(--ink); }
+.bin.picked { background: var(--ink); color: var(--paper); }
+.bin.picked small { color: rgba(255, 255, 255, 0.7); }
+.bin.is-right { background: var(--ok); color: #fff; }
+.bin.is-wrong { background: var(--paper-2); color: var(--ink-3); border-style: dashed; box-shadow: none; text-decoration: line-through; }
+.bin:disabled { cursor: default; }
+.step2[aria-disabled="true"] { opacity: 0.35; pointer-events: none; }
+
+/* ---------- blocos (ordem da frase) ---------- */
+.builder { margin-top: 26px; display: grid; gap: 16px; }
+.built {
+  min-height: 74px; padding: 12px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  border: 2px dashed var(--ink-3); border-radius: 18px; background: rgba(255, 253, 248, 0.6);
+}
+.built:empty::before { content: "Toque nos blocos na ordem certa"; color: var(--ink-3); font-size: 0.95rem; padding-left: 6px; }
+.built .end-punct { font-family: var(--f-display); font-weight: 900; font-size: 1.4rem; }
+.built.ok { border-style: solid; border-color: var(--ok); background: #e3f4ea; }
+.built.bad { border-style: solid; border-color: var(--bad); background: #fbe9f0; }
+.tile-pool { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; min-height: 52px; }
+.tile {
+  font-family: var(--f-display); font-weight: 800; font-size: 1.15rem;
+  padding: 10px 16px; border: 2px solid var(--ink); border-radius: 12px; background: var(--card);
+  box-shadow: 0 4px 0 var(--ink); transition: transform 0.12s, box-shadow 0.12s;
+  animation: pop 0.3s cubic-bezier(.2, 1.6, .4, 1);
+}
+.tile:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 6px 0 var(--ink); }
+.tile:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink); }
+.tile.verb { background: #dfe6ff; }
+.tile.placed { box-shadow: 0 2px 0 var(--ink); }
+.tile:disabled { cursor: default; }
+.builder-actions { display: flex; justify-content: space-between; gap: 10px; }
+
+/* ---------- relógio ---------- */
+.clock { display: block; margin: 0 auto; width: min(260px, 70vw); height: auto; }
+.clock.interactive { cursor: pointer; touch-action: none; }
+.clock .face { fill: var(--card); stroke: var(--ink); stroke-width: 4; }
+.clock .tick { stroke: var(--ink); stroke-width: 2; }
+.clock .tick.big { stroke-width: 4; }
+.clock .num { font-family: var(--f-display); font-weight: 800; font-size: 15px; fill: var(--ink); text-anchor: middle; dominant-baseline: central; }
+.clock .hand-h { stroke: var(--die); stroke-width: 8; stroke-linecap: round; transition: transform 0.25s cubic-bezier(.2, 1.2, .4, 1); }
+.clock .hand-m { stroke: var(--der); stroke-width: 5; stroke-linecap: round; transition: transform 0.25s cubic-bezier(.2, 1.2, .4, 1); }
+.clock .hand-h.ghost, .clock .hand-m.ghost { opacity: 0.25; }
+.clock .pin { fill: var(--ink); }
+.clock-ctrl { margin-top: 18px; display: grid; gap: 12px; justify-items: center; }
+.hand-pick { display: inline-flex; padding: 4px; border: 2px solid var(--ink); border-radius: 999px; background: var(--card); }
+.hand-pick button { border: 0; background: transparent; padding: 8px 16px; border-radius: 999px; font-weight: 700; display: inline-flex; gap: 8px; align-items: center; }
+.hand-pick button i { display: inline-block; width: 18px; height: 5px; border-radius: 3px; }
+.hand-pick button.on { background: var(--ink); color: var(--paper); }
+.steppers { display: flex; gap: 16px; align-items: center; font-family: var(--f-mono); font-weight: 700; }
+.steppers .grp { display: inline-flex; align-items: center; gap: 6px; }
+.steppers button { width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--ink); background: var(--card); font-weight: 800; }
+.digital { font-family: var(--f-mono); font-weight: 700; font-size: 1.6rem; letter-spacing: 0.04em; }
+.digital.small { font-size: 1rem; color: var(--ink-2); }
+.listen-btn { display: inline-flex; align-items: center; gap: 10px; font-size: 1.2rem; padding: 16px 28px; }
+.clock-wrap { position: relative; }
+
+/* ---------- cena (preposições) ---------- */
+.scene { display: block; margin: 0 auto 6px; width: min(360px, 82vw); height: auto; }
+.scene .box-front { fill: #e7c58a; stroke: var(--ink); stroke-width: 3; }
+.scene .box-top { fill: #f2d9a6; stroke: var(--ink); stroke-width: 3; }
+.scene .box-side { fill: #cfa865; stroke: var(--ink); stroke-width: 3; }
+.scene .box-open { fill: rgba(231, 197, 138, 0.45); stroke: var(--ink); stroke-width: 3; }
+.scene .ball { fill: var(--die); stroke: var(--ink); stroke-width: 3; }
+.scene .ball.ghost { fill: none; stroke: var(--die); stroke-dasharray: 5 5; }
+.scene .ground { stroke: var(--ink-3); stroke-width: 2; stroke-dasharray: 2 6; }
+.scene .arrow { stroke: var(--ink); stroke-width: 3; fill: none; stroke-dasharray: 7 6; marker-end: url(#ah); }
+.scene .shadow { fill: rgba(23, 22, 27, 0.12); }
+.wo-tag { display: inline-flex; gap: 8px; align-items: center; margin-bottom: 10px; font-family: var(--f-mono); font-size: 0.78rem; font-weight: 700; }
+.wo-tag span { padding: 3px 10px; border-radius: 999px; background: var(--ink); color: var(--paper); }
+.wo-tag em { font-style: normal; color: var(--ink-2); font-weight: 500; }
+
+@media (max-width: 560px) {
+  .quiz-choices.cols-3 { grid-template-columns: 1fr; }
+  .quiz-choices .choice { font-size: 1.1rem; padding: 14px 8px; }
+  .bin { font-size: 1.5rem; }
+  .conj-grid { padding: 12px; }
+  .tile { font-size: 1rem; padding: 8px 12px; }
+}
+
+/* tabelas pequenas dentro do feedback */
+.fb-body table.mini { border-collapse: collapse; width: auto; min-width: 60%; background: var(--paper); border-radius: 10px; overflow: hidden; font-size: 0.9rem; }
+.fb-body table.mini th, .fb-body table.mini td { padding: 5px 12px; border-bottom: 1px solid var(--line); text-align: left; }
+.fb-body table.mini th { font-family: var(--f-mono); font-size: 0.72rem; color: var(--ink-2); font-weight: 700; }
+.fb-body table.mini td.hl { background: #fff1c2; font-weight: 800; }
+.rules-body tr.hl td { background: #fff1c2; font-weight: 700; }
