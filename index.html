@@ -77,9 +77,11 @@
     .game-card .play .arrow { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--ink); color: var(--paper); transition: transform 0.18s; }
     a.game-card:hover .play .arrow { transform: translateX(4px); }
 
-    .game-card .deco { position: absolute; right: -30px; top: -30px; width: 130px; height: 130px; background: var(--accent); border-radius: 50%; opacity: 0.95; }
-    .game-card[data-accent="die"] .deco { border-radius: 0; transform: rotate(18deg); right: -40px; top: -50px; }
-    .game-card[data-accent="das"] .deco { background: none; width: 0; height: 0; border-radius: 0; border-left: 75px solid transparent; border-right: 75px solid transparent; border-bottom: 130px solid var(--das); right: -40px; top: -30px; transform: rotate(14deg); }
+    .game-card > :not(.deco) { position: relative; z-index: 1; }
+    .game-card:not(.featured) .title, .game-card:not(.featured) .subtitle { padding-right: 64px; }
+    .game-card .deco { position: absolute; z-index: 0; right: -34px; top: -34px; width: 100px; height: 100px; background: var(--accent); border-radius: 50%; opacity: 0.95; }
+    .game-card[data-accent="die"] .deco { border-radius: 0; transform: rotate(18deg); right: -44px; top: -50px; }
+    .game-card[data-accent="das"] .deco { background: none; width: 0; height: 0; border-radius: 0; border-left: 56px solid transparent; border-right: 56px solid transparent; border-bottom: 98px solid var(--das); right: -42px; top: -34px; transform: rotate(14deg); }
 
     /* featured (first ready) card spans and shows the three articles */
     .game-card.featured { grid-column: 1 / -1; min-height: 320px; padding: 34px; }
