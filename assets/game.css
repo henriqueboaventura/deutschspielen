@@ -215,6 +215,8 @@ main { max-width: 760px; margin: 0 auto; padding: 8px 24px 64px; }
 .compact { padding: 12px 20px 14px; display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; color: var(--ink-2); font-size: 0.95rem; }
 .compact b { color: var(--ink); }
 
+/* palavras alemãs longas (neunzehnhundertneunundsechzig) quebram em vez de sair da caixa */
+.feedback .fb-head, .feedback .compact, .feedback .fb-body { overflow-wrap: anywhere; }
 .fb-actions { display: flex; justify-content: flex-end; align-items: center; gap: 12px; padding: 0 20px 18px; }
 .compact + .fb-actions { padding-top: 0; }
 .next-btn { position: relative; overflow: hidden; }

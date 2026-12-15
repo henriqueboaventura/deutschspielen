@@ -25,11 +25,13 @@ games/konjugation/    # Jogo 05 — Conjugação (tabela)
 games/perfekt/        # Jogo 06 — Perfekt (dois passos)
 games/satzbau/        # Jogo 07 — Ordem da frase (blocos)
 games/uhrzeit/        # Jogo 08 — Horas (relógio interativo)
+games/zahlen/         # Jogo 09 — Números (ouvir, ler, escrever; anos e preços)
 ```
 
-Os jogos 03–08 usam o motor `assets/quiz.js`: cada `game.js` só descreve os itens
+Os jogos 03–09 usam o motor `assets/quiz.js`: cada `game.js` só descreve os itens
 (`pool`), a pergunta, a forma de responder (`options`, `mountInput` ou `inputFor`)
 e a regra mostrada no erro (`explain`). A página é só `<div id="app">` + scripts.
+Seletores extras na tela inicial (como a faixa de números do jogo 09) vêm de `filters`.
 Veja o comentário no topo do `quiz.js`.
 
 ## App no celular (PWA)

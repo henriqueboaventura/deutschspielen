@@ -7,7 +7,7 @@
  *
  * Ao adicionar um jogo, inclua os arquivos dele em PRECACHE e aumente VERSION.
  */
-const VERSION = "v8";
+const VERSION = "v9";
 const CACHE = `deutschspielen-${VERSION}`;
 const FONT_CACHE = "deutschspielen-fonts";
 const FONTS_CSS =
@@ -48,6 +48,9 @@ const PRECACHE = [
   "games/satzbau/game.js",
   "games/uhrzeit/index.html",
   "games/uhrzeit/game.js",
+  "games/zahlen/index.html",
+  "games/zahlen/game.js",
+  "games/zahlen/zahlen.css",
 ];
 
 self.addEventListener("install", (event) => {
