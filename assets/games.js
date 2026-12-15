@@ -93,4 +93,15 @@ window.DS_GAMES = [
     accent: "das",
     bestKey: "ds.uhrzeit.best",
   },
+  {
+    id: "zahlen",
+    title: "Números",
+    subtitle: "47 = siebenundvierzig",
+    description: "Ouça e digite, leia por extenso ou escreva: de 0 a 20 até anos e preços em euro.",
+    path: "games/zahlen/index.html",
+    status: "ready",
+    level: "Ouvir",
+    accent: "die",
+    bestKey: "ds.zahlen.best",
+  },
 ];

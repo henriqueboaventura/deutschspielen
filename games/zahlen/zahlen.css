@@ -1,0 +1,10 @@
+/* Números: palavras longas e as partes coloridas (unidade × dezena) */
+.q-big.zahl-word { font-size: clamp(1.7rem, 7vw, 3.2rem); overflow-wrap: anywhere; }
+.q-big.zahl-digits { font-variant-numeric: tabular-nums; }
+.q-sentence.zahl-word { overflow-wrap: anywhere; margin-top: 8px; }
+.zp.unit { color: var(--der); }
+.zp.ten { color: var(--die); }
+.zp.und { color: var(--ink-3); font-weight: 700; }
+.zp.teen, .zp.one { color: var(--ink); }
+.zp.big { color: var(--das-deep); }
+.type-input.digits { font-variant-numeric: tabular-nums; letter-spacing: 0.04em; }

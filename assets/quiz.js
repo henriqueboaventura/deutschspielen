@@ -9,6 +9,8 @@
  *   pool(): item[]                     todos os itens possíveis
  *   key(item): string                  id estável (estatísticas)
  *   modes: [{ v, label, title, filter(item) }]   (o primeiro é o padrão)
+ *   filters: [{ key, label, options: [{ v, label, title, filter(item) }] }]
+ *                                      seletores extras na tela inicial (ex.: faixa de números)
  *   accent(item): "der"|"die"|"das"|null        cor da sombra do card
  *   question(item): html               conteúdo do card antes da resposta
  *   reveal(item, res): html            conteúdo do card depois da resposta
@@ -62,6 +64,10 @@
             <span class="opt-label">${esc(cfg.unit || "Perguntas")} por rodada</span>
             <div class="chips" data-opt="len"><button data-v="10">10</button><button data-v="20">20</button><button data-v="40">40</button></div>
           </div>
+          ${(cfg.filters || []).map((f) => `<div class="opt-group">
+            <span class="opt-label">${esc(f.label)}</span>
+            <div class="chips" data-opt="${f.key}">${f.options.map((o) => `<button data-v="${o.v}" title="${esc(o.title || "")}">${esc(o.label)}</button>`).join("")}</div>
+          </div>`).join("")}
           ${cfg.modes.length > 1 ? `<div class="opt-group">
             <span class="opt-label">Modo</span>
             <div class="chips" data-opt="mode">${modes}</div>
@@ -106,6 +112,9 @@
     let best = load(K + "best", 0);
     const prefs = Object.assign({ len: 20, mode: cfg.modes[0].v, audio: true }, load(K + "prefs", {}));
     if (!cfg.modes.some((m) => m.v === prefs.mode)) prefs.mode = cfg.modes[0].v;
+    for (const f of cfg.filters || []) {
+      if (!f.options.some((o) => o.v === prefs[f.key])) prefs[f.key] = f.options[0].v;
+    }
 
     const POOL = cfg.pool();
     const wordStat = (it) => stats[cfg.key(it)] || { c: 0, x: 0 };
@@ -134,7 +143,9 @@
     /* ---------- seleção ---------- */
     function poolFor(mode) {
       const m = cfg.modes.find((x) => x.v === mode) || cfg.modes[0];
-      return m.filter ? POOL.filter(m.filter) : POOL.slice();
+      const tests = [m.filter, ...(cfg.filters || []).map((f) => (f.options.find((o) => o.v === prefs[f.key]) || f.options[0]).filter)].filter(Boolean);
+      const list = tests.length ? POOL.filter((it) => tests.every((t) => t(it))) : POOL.slice();
+      return list.length ? list : POOL.slice();
     }
     function weight(it) {
       const s = wordStat(it);
